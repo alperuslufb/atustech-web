@@ -1,0 +1,28 @@
+slug: koza-kampus
+sira: 1
+# durum: yayinda | gelistiriliyor | planlaniyor
+# (Koza Kampüs'ün durumu henüz onaylanmadı; yazılana kadar sitede etiket görünmez.)
+# tur: yazilim | donanim | ikisi
+tur: yazilim
+kapak: /projeler/koza-kampus/kapak.svg
+galeri: []
+baglantilar:
+  - adres: https://kozakampus.com
+    tr: kozakampus.com
+    en: kozakampus.com
+
+tr:
+  ad: Koza Kampüs
+  ozet: YKS'ye hazırlanan öğrenciler için soru çözümü, deneme, video çözüm ve koçluk sunan web ve mobil platform.
+  aciklama: |
+    Koza Kampüs, YKS'ye hazırlanan öğrenciler için soru çözümü, deneme, video çözüm ve koçluk sunan web ve mobil platform.
+  etiketler: [YKS, Web, Mobil]
+  kapakMetni: İpliklerden örülmüş koza çizimi
+
+en:
+  ad: Koza Kampüs
+  ozet: A web and mobile platform offering question practice, mock exams, video solutions and coaching for students preparing for YKS, the Turkish university entrance exam.
+  aciklama: |
+    Koza Kampüs is a web and mobile platform offering question practice, mock exams, video solutions and coaching for students preparing for YKS, the Turkish university entrance exam.
+  etiketler: [YKS, Web, Mobile]
+  kapakMetni: Drawing of a cocoon woven from threads

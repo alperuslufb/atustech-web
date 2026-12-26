@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@source "../../content";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Renkler ATUSTECH logosundan gelir: lacivert zemin, gümüş çizgiler, tek vurgu olarak parlak mavi. */
+:root {
+  color-scheme: light;
+  --background: #edf2f9;
+  --surface: #fbfcfe;
+  --foreground: #0b1730;
+  --muted-foreground: #475975;
+  --border: #c9d5e6;
+  --trace: #8fa5c4;
+  --primary: #0b5cbd;
+  --primary-foreground: #ffffff;
+  --ring: #0b5cbd;
+  --chip: #dfe8f4;
+  --isik: 11 92 189;
+  --yazi-gecis: linear-gradient(92deg, #0a3c94 0%, #0b5cbd 45%, #0b78d0 100%);
+  --sinyal: #0b6fd6;
+  --sinyal-uc: #0b3f9e;
+
+  --logo-acik: #0b1730;
+  --logo-orta: #0b1730;
+  --logo-koyu: #0b1730;
+  --logo-mavi: #0b1730;
+  --logo-parlak: #0b5cbd;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #080d17;
+  --surface: #0f1727;
+  --foreground: #f2f5fa;
+  --muted-foreground: #a3b2cb;
+  --border: #202c42;
+  --trace: #4a6289;
+  --primary: #3fb6ff;
+  --primary-foreground: #06101f;
+  --ring: #3fb6ff;
+  --chip: #16213a;
+  --isik: 47 135 255;
+  --yazi-gecis: linear-gradient(92deg, #cfe8ff 0%, #46b8ff 48%, #3b86ff 100%);
+  --sinyal: #46b8ff;
+  --sinyal-uc: #e6f4ff;
+
+  --logo-acik: #f9f7f4;
+  --logo-orta: #dcdfe9;
+  --logo-koyu: #858997;
+  --logo-mavi: #6f8fc4;
+  --logo-parlak: #30c1f9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-trace: var(--trace);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--chip);
+  --color-accent-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-chip: var(--chip);
+  --font-sans: var(--yazi-govde), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--yazi-baslik), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--yazi-teknik), ui-monospace, monospace;
+}
+
+/* Sayfa genişliği: bütün bölümler aynı iki dikey çizgiye oturur. */
+@utility kap {
+  margin-inline: auto;
+  width: min(100% - 2.5rem, 82rem);
+}
+
+@utility bolum-basligi {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@utility yazi-gecis {
+  background: var(--yazi-gecis);
+  background-clip: text;
+  color: transparent;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    background: var(--background);
+  }
+  body {
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Sabit arka plan: sağda yumuşak ışık, onun çevresinde sönen ince ızgara. */
+.ortam {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 62% at 72% 38%, rgb(var(--isik) / 0.17), transparent 72%),
+    radial-gradient(ellipse 48% 40% at 20% 96%, rgb(var(--isik) / 0.08), transparent 74%);
+}
+.ortam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 50% 62% at 74% 40%, #000 0%, rgb(0 0 0 / 0.3) 55%, transparent 92%);
+}
+
+/* Sinyal hattında ilerleyen ışık. */
+.sinyal-paketi {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sinyal-uc) 0 13%, rgb(var(--isik) / 0.55) 22%, transparent 70%);
+  animation: sinyal-ilerle 16s linear infinite;
+}
+@keyframes sinyal-ilerle {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Birleşme çizimindeki akış ve dönen halka. */
+.akis {
+  stroke-dasharray: 26 400;
+  animation: akis 4.5s linear infinite;
+}
+@keyframes akis {
+  from {
+    stroke-dashoffset: 26;
+  }
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+.halka {
+  transform-origin: 365px 240px;
+  animation: halka 90s linear infinite;
+}
+@keyframes halka {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.durdur .akis,
+.durdur .halka {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sinyal-paketi,
+  .akis {
+    display: none;
+  }
+  .halka {
+    animation: none;
+  }
+}
+
+/* Telefon menüsü: tarayıcının kendi popover özelliği, betik gerektirmez. */
+.menu-paneli {
+  position: fixed;
+  inset: 4.5rem 0 auto 0;
+  width: 100%;
+  margin: 0;
+  color: inherit;
+  background: var(--background);
+}
+.menu-paneli::backdrop {
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  inset: 4.5rem 0 0 0;
+}
