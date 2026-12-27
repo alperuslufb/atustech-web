@@ -1,7 +1,7 @@
 slug: koza-kampus
 sira: 1
 # durum: yayinda | gelistiriliyor | planlaniyor
-# (Koza Kampüs'ün durumu henüz onaylanmadı; yazılana kadar sitede etiket görünmez.)
+durum: yayinda
 # tur: yazilim | donanim | ikisi
 tur: yazilim
 kapak: /projeler/koza-kampus/kapak.svg
